@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.I.T.E. - Cronograma Académico Futurista</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            /* Usar el color oscuro base de la paleta: 1a1e29 */
+            background-color: #1a1e29;
+            /* Degradado de fondo tecnológico usando la paleta (oscuro -> verde) */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(1, 195, 142, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(19, 45, 70, 0.5) 0%, transparent 50%),
+                linear-gradient(180deg, #1a1e29 0%, #132d46 100%);
+            background-attachment: fixed;
+            /* Fuente tecnológica */
+            font-family: 'Segoe UI', 'Roboto', 'Oxygen', system-ui, sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === CONTENEDOR PRINCIPAL === */
+        .cronograma-main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === CABECERA HUD === */
+        .header-container {
+            border-bottom: 2px solid rgba(1, 195, 142, 0.3);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* Decoración de línea neón */
+        .header-container::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background-color: #01c38e; /* Color de acento de la paleta */
+            box-shadow: 0 0 10px #01c38e;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* Efecto de brillo sutil en el texto */
+            text-shadow: 0 0 15px rgba(1, 195, 142, 0.5);
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #01c38e; /* Color acento */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* === NOTA DE GLOSARIO DATAPAD === */
+        .acronym-note {
+            font-size: 14px;
+            color: #ffffff;
+            background-color: rgba(19, 45, 70, 0.6); /* Azul intermedio */
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border: 1px solid rgba(1, 195, 142, 0.4);
+            border-radius: 12px;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 40px;
+            box-shadow: inset 0 0 15px rgba(1, 195, 142, 0.1);
+        }
+
+        .acronym-note i {
+            color: #01c38e;
+            margin-top: 3px;
+            filter: drop-shadow(0 0 5px #01c38e);
+        }
+
+        /* === TARJETAS DE CRITERIO MÓDULO === */
+        .cronograma-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .criterio-card {
+            background-color: rgba(19, 45, 70, 0.4); /* Azul intermedio */
+            border-radius: 20px;
+            border: 1px solid rgba(1, 195, 142, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Efecto hover en la tarjeta */
+        .criterio-card:hover {
+            border-color: rgba(1, 195, 142, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(1, 195, 142, 0.1);
+        }
+
+        /* Cabecera del Módulo (Estilo HUD) */
+        .criterio-header {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid rgba(1, 195, 142, 0.15);
+            background-color: rgba(1, 195, 142, 0.03);
+        }
+
+        .criterio-title-block {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Contenedor del Icono neón */
+        .criterio-icon-wrap {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(1, 195, 142, 0.1);
+            border: 1px solid rgba(1, 195, 142, 0.3);
+            color: #01c38e;
+            filter: drop-shadow(0 0 8px rgba(1, 195, 142, 0.5));
+        }
+
+        .criterio-details h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #ffffff;
+        }
+
+        /* Insignia de Datos (Percentage Badge) */
+        .percentage-badge {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            background-color: transparent;
+            color: #01c38e;
+            border: 2px solid #01c38e;
+            box-shadow: 0 0 10px rgba(1, 195, 142, 0.4);
+            text-transform: uppercase;
+        }
+
+        /* === FILAS DE ACTIVIDADES DATAGRID === */
+        .actividades-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .actividad-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto auto auto;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(1, 195, 142, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        /* Quitar borde a la última fila */
+        .actividad-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Hover tecnológico en fila */
+        .actividad-item:hover {
+            background-color: rgba(19, 45, 70, 0.6);
+            border-color: rgba(1, 195, 142, 0.3);
+        }
+
+        /* ID de Actividad (Fuente Mono) */
+        .actividad-id {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            background-color: rgba(1, 195, 142, 0.15);
+            color: #01c38e;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(1, 195, 142, 0.2);
+        }
+
+        /* Descripción de Actividad */
+        .actividad-desc {
+            font-size: 15px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        /* Píldora de Metadatos (Data Pill) */
+        .meta-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(1, 195, 142, 0.05);
+            border: 1px solid rgba(1, 195, 142, 0.15);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .meta-pill i {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Bloque de Tiempo/Fecha Interactivo */
+        .timeline-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 130px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .timeline-block:hover {
+            background-color: rgba(1, 195, 142, 0.1);
+            box-shadow: 0 0 10px rgba(1, 195, 142, 0.2);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* Iconos de tiempo con acento neón */
+        .timeline-date i { 
+            color: #01c38e; 
+            filter: drop-shadow(0 0 3px #01c38e);
+        }
+
+        .timeline-time {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            padding-left: 21px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Visualización de Puntuación (Score) */
+        .score-display {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: right;
+            min-width: 80px;
+            background-color: rgba(19, 45, 70, 0.8);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(1, 195, 142, 0.2);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* === BOTÓN DE ACCIÓN PORTAL === */
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #01c38e; /* Fondo acento */
+            color: #1a1e29; /* Texto oscuro */
+            width: 45px;
+            height: 45px;
+            border-radius: 12px; /* Esquinas como los bloques de color */
+            border: none;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(1, 195, 142, 0.3);
+            text-decoration: none;
+        }
+
+        /* Hover del botón */
+        .action-link:hover {
+            background-color: #ffffff; /* Fondo blanco */
+            color: #01c38e; /* Texto acento */
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 25px #01c38e;
+        }
+
+        /* === PANEL DE RESUMEN FINAL HUD === */
+        .summary-panel {
+            background-color: rgba(19, 45, 70, 0.8); /* Azul intermedio */
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #01c38e;
+            box-shadow: 0 0 30px rgba(1, 195, 142, 0.2);
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto de escaneo de línea neón */
+        .summary-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #01c38e, transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .summary-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .summary-title i { 
+            color: #01c38e; 
+            filter: drop-shadow(0 0 5px #01c38e);
+        }
+
+        .summary-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff; /* Texto blanco de la paleta */
+            background-color: transparent;
+            padding: 10px 25px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* === MODAL POPUP CALENDARIO === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 30, 41, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .calendar-container {
+            background-color: #132d46;
+            border: 2px solid #01c38e;
+            border-radius: 16px;
+            width: 320px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(1, 195, 142, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .calendar-container {
+            transform: scale(1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(1, 195, 142, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .calendar-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .calendar-close {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-close:hover {
+            color: #01c38e;
+            background-color: rgba(1, 195, 142, 0.1);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #01c38e;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .calendar-day {
+            padding: 6px 0;
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 6px;
+        }
+
+        .calendar-day.empty {
+            opacity: 0;
+        }
+
+        /* Resaltado del día asignado */
+        .calendar-day.highlighted {
+            background-color: #01c38e;
+            color: #1a1e29;
+            font-weight: 800;
+            box-shadow: 0 0 12px #01c38e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cronograma-main-wrapper">
+        <div class="header-container">
+            <span class="subtitle">Módulo de Planificación y Control</span>
+            <h1>Cronograma de Actividades Académicas</h1>
+        </div>
+
+        <div class="cronograma-container">
+            
+            <div class="acronym-note">
+                <i data-lucide="info" size="20"></i>
+                <div>
+                    <strong>> GLOSARIO DEL MÓDULO_</strong> <br>
+                    <strong>ATT:</strong> Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes (Entidad estatal regulatoria en el Estado Plurinacional de Bolivia).
+                </div>
+            </div>
+
+            <div class="criterio-card c1">
+                <div class="criterio-header">
+                    <div class="criterio-title-block">
+                        <div class="criterio-icon-wrap">
+                            <i data-lucide="activity" size="24"></i>
+                        </div>
+                        <div class="criterio-details">
+                            <h2>C1. Analiza los diferentes fenómenos de propagación y radiación electromagnética que ocurren en un sistema de transmisión/recepción.</h2>
+                        </div>
+                    </div>
+                    <div class="percentage-badge">PESO: 40%</div>
+                </div>
+                
+                <div class="actividades-wrapper">
+                    <div class="actividad-item">
+                        <span class="actividad-id">A1</span>
+                        <div class="actividad-desc">Elabora un Mapa Mental sobre los tipos de antenas y sus características principales.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('10/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>10/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">5 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530930" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A2</span>
+                        <div class="actividad-desc">Elabora un cuadro comparativo de los parámetros fundamentales de antenas con ejemplos numéricos.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('13/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>13/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">10 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530936" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A3</span>
+                        <div class="actividad-desc">Elabora un informe de investigación sobre la normatividad boliviana en telecomunicaciones inalámbricas (ATT) aplicada en radioenlaces.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('15/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>15/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">10 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530956" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A4</span>
+                        <div class="actividad-desc">Resuelve un cuestionario en Moodle sobre los Bloques de contenido 1, 2 y 3 (conceptos, parámetros y propagación).</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('17/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>17/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">10 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530962" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A5</span>
+                        <div class="actividad-desc">Elabora un informe de laboratorio sobre la simulación del diagrama de radiación de dipolo con software especializado.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('20/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>20/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">5 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530965" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="criterio-card c2">
+                <div class="criterio-header">
+                    <div class="criterio-title-block">
+                        <div class="criterio-icon-wrap">
+                            <i data-lucide="layers" size="24"></i>
+                        </div>
+                        <div class="criterio-details">
+                            <h2>C2. Implementa el diseño de un sistema de transmisión/recepción para un conjunto de requerimientos específicos.</h2>
+                        </div>
+                    </div>
+                    <div class="percentage-badge">PESO: 60%</div>
+                </div>
+                
+                <div class="actividades-wrapper">
+                    <div class="actividad-item">
+                        <span class="actividad-id">A6</span>
+                        <div class="actividad-desc">Desarrolla el Avance 1 del Producto Final: perfil topográfico del radioenlace, justificación de la zona rural y primeros cálculos de distancia y altura.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('24/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>24/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">15 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530971" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A7</span>
+                        <div class="actividad-desc">Desarrolla el Avance 2 del Producto Final: balance de enlace completo con selección y justificación técnica de antenas y equipos.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('27/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>27/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">15 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530978" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A8</span>
+                        <div class="actividad-desc">Consolida el Informe Técnico Final: integra todos los componentes del diseño desarrollados en las fases previas.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('31/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>31/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">5 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530979" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A9</span>
+                        <div class="actividad-desc">Carga el Informe Técnico Final completo en la plataforma Moodle antes de la defensa.</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('31/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>31/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">15 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530981" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                    <div class="actividad-item">
+                        <span class="actividad-id">A10</span>
+                        <div class="actividad-desc">Elabora un video explicativo (2 min): "Impacto social del radioenlace diseñado en la comunidad rural seleccionada" (Perplexity AI / Canva).</div>
+                        <div class="meta-pill"><i data-lucide="user" size="14"></i>Individual</div>
+                        <div class="timeline-block" onclick="openCalendar('31/07/2026')">
+                            <span class="timeline-date"><i data-lucide="calendar" size="15"></i>31/07/2026</span>
+                            <span class="timeline-time">Hora: 22:00</span>
+                        </div>
+                        <div class="score-display">10 pts</div>
+                        <div><a href="https://virtual.upds.edu.bo/mod/assign/view.php?id=1530982" class="action-link"><i data-lucide="arrow-up-right" size="20"></i></a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-panel">
+                <div class="summary-title">
+                    <i data-lucide="shield-check" size="24"></i>
+                    <span>Carga Global de Evaluación</span>
+                </div>
+                <div class="summary-value">TOTAL: 100 PUNTOS</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="calendarModal" class="modal-overlay" onclick="closeCalendar()">
+        <div class="calendar-container" onclick="event.stopPropagation()">
+            <div class="calendar-header">
+                <span id="calendarTitle" class="calendar-title">Julio 2026</span>
+                <button class="calendar-close" onclick="closeCalendar()">
+                    <i data-lucide="x" size="18"></i>
+                </button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sá</div>
+            </div>
+            <div id="calendarDays" class="calendar-days">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Arreglo para mapear los meses en el HUD del calendario
+        const monthNames = [
+            "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+            "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+        ];
+
+        function openCalendar(dateStr) {
+            // Conversión manual del string DD/MM/YYYY para evitar desajustes de zona horaria local
+            const parts = dateStr.split('/');
+            const dayTarget = parseInt(parts[0], 10);
+            const monthTarget = parseInt(parts[1], 10) - 1; // Base index 0
+            const yearTarget = parseInt(parts[2], 10);
+
+            const titleEl = document.getElementById('calendarTitle');
+            titleEl.innerText = `${monthNames[monthTarget]} ${yearTarget}`;
+
+            const daysContainer = document.getElementById('calendarDays');
+            daysContainer.innerHTML = '';
+
+            // Obtener el día de la semana en el que arranca el mes (0 = Domingo, 1 = Lunes, etc.)
+            const firstDayIndex = new Date(yearTarget, monthTarget, 1).getDay();
+            // Cantidad total de días que tiene el mes seleccionado
+            const totalDays = new Date(yearTarget, monthTarget + 1, 0).getDate();
+
+            // Insertar bloques vacíos de alineación estructural previa
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('calendar-day', 'empty');
+                daysContainer.appendChild(emptyDiv);
+            }
+
+            // Generar la grilla numérica completa mapeando el día asignado
+            for (let day = 1; day <= totalDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('calendar-day');
+                dayDiv.innerText = day;
+
+                if (day === dayTarget) {
+                    dayDiv.classList.add('highlighted');
+                }
+
+                daysContainer.appendChild(dayDiv);
+            }
+
+            const modal = document.getElementById('calendarModal');
+            modal.classList.add('active');
+        }
+
+        function closeCalendar() {
+            const modal = document.getElementById('calendarModal');
+            modal.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
